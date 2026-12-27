@@ -79,7 +79,7 @@ git clone https://github.com/jessetsai1024/game-dev "$HOME/.claude/skills/game-d
 
 - 四款遊戲、四種類型、一位玩家、一種電腦。量過的數字會寫明是量的，只是猜想的也會寫明。
 - 手感那一章最薄。裡面的數字是起點，不是定律。
-- 工具在 macOS 和一台全新的 Linux 上試過，Windows 還沒有；想知道你的電腦能不能用，跑 `node evals/selftest.mjs`，一分鐘就有答案。遊戲沒有在真的 Android 手機上試過。價錢是 2026 年 12 月的，很快就會過時。
+- 工具在 Windows、Linux、macOS 上都能用：每次更新，GitHub 都會在三種電腦上把全部工具跑一遍。想知道你的電腦能不能用，跑 `node evals/selftest.mjs`，一分鐘就有答案。那四款遊戲本身，沒有在真的 Windows 電腦和 Android 手機上試過。價錢是 2026 年 12 月的，很快就會過時。
 - 它教方法，不教風格。如果用它做出來的遊戲全都長得一樣，那就是哪裡做錯了。
 - 只適用於在網頁裡跑的遊戲。Unity、Unreal、Godot 不適用，不過設計和測試那兩章也許還是用得上。
 

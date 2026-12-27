@@ -79,7 +79,7 @@ The tasks are in [evals](evals/README.md), if you want to try it with your own a
 
 - Four games, four genres, one player, one kind of computer. Numbers that were measured say so; beliefs say so too.
 - The part about feel is the thinnest. The numbers are places to start from, not laws.
-- The tools were tried on macOS and on a fresh Linux, not on Windows yet; `node evals/selftest.mjs` tells you within a minute whether they work on your computer. The games were never tried on a real Android phone. Prices are from December 2026 and will be wrong soon.
+- The tools run on Windows, Linux and macOS: GitHub starts all of them on all three after every change. `node evals/selftest.mjs` tells you within a minute whether they work on your computer. The games themselves were never tried on a real Windows computer or Android phone. Prices are from December 2026 and will be wrong soon.
 - It teaches a method and no style. If every game made with it looks the same, something has gone wrong.
 - For games that run in a web page. Not for Unity, Unreal or Godot, although the chapters on design and testing may still be useful there.
 
