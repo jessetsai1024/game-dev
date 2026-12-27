@@ -16,7 +16,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { cli, knock, open, site, usage } from './lib/page.mjs';
+import { cli, knock, lanes, open, site, usage } from './lib/page.mjs';
 
 const { rest, opt } = cli();
 if (rest.length < 3) await usage(import.meta.url);
@@ -74,7 +74,7 @@ function layout() {
 let bad = 0;
 const queue = [...screens];
 await Promise.all(
-  Array.from({ length: 2 }, async () => {
+  Array.from({ length: lanes(2) }, async () => {
     for (let screen; (screen = queue.shift());) {
       const B = await open({ screen }),
         files = [],

@@ -19,7 +19,7 @@
  * very first input. Try that by hand, with a trigger that you pull slowly.
  */
 import { readFile } from 'node:fs/promises';
-import { cli, open, site, usage } from './lib/page.mjs';
+import { cli, lanes, open, site, usage } from './lib/page.mjs';
 
 const { rest, opt } = cli();
 if (rest.length < 2) await usage(import.meta.url);
@@ -149,7 +149,7 @@ const JOBS = [
 let bad = 0;
 const queue = [...JOBS];
 await Promise.all(
-  Array.from({ length: 3 }, async () => {
+  Array.from({ length: lanes(3) }, async () => {
     for (let j; (j = queue.shift());) {
       const why = await j[1]();
       if (why) bad++;

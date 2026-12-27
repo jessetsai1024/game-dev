@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { availableParallelism } from 'node:os';
 import { extname, join, normalize, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -65,6 +66,9 @@ async function puppeteer() {
     }
   throw new Error('puppeteer-core is missing. Run this in the game folder: npm i -D puppeteer-core');
 }
+
+/** How many browsers may run side by side here: `most` on a fast computer, one on a small one, where more of them only make each other wait. */
+export const lanes = most => Math.max(1, Math.min(most, Math.floor(availableParallelism() / 2)));
 
 /** Screens to test on. A phone here is only a phone-sized window on this computer: it finds layout bugs, never speed problems. */
 export const SCREENS = {
@@ -137,6 +141,8 @@ export async function open({ screen = 'desktop', width, height } = {}) {
  */
 export async function tame(page) {
   page.trouble = [];
+  // The usual 30 seconds are not enough for a big game, or for a slow computer that has just started its browser
+  page.setDefaultNavigationTimeout(120000);
   page.on('pageerror', e => page.trouble.push('error: ' + String(e.stack || e).slice(0, 600)));
   page.on('console', m => {
     if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) page.trouble.push('console: ' + m.text().slice(0, 400));

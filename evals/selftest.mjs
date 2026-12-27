@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lanes } from '../scripts/lib/page.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)),
   tool = n => join(here, '../scripts', n + '.mjs'),
@@ -162,7 +163,7 @@ const run = args =>
     const c = spawn(process.execPath, args, { env });
     let out = '';
     for (const s of [c.stdout, c.stderr]) s.on('data', b => (out += b));
-    const late = setTimeout(() => c.kill(), 150000);
+    const late = setTimeout(() => c.kill(), 240000);
     c.on('close', code => {
       clearTimeout(late);
       done({ code, out });
@@ -172,7 +173,7 @@ const run = args =>
 const queue = CHECKS.filter(c => !process.argv[2] || c[0].includes(process.argv[2]) || c[1] === process.argv[2]);
 let bad = 0;
 await Promise.all(
-  Array.from({ length: 3 }, async () => {
+  Array.from({ length: lanes(3) }, async () => {
     for (let c; (c = queue.shift());) {
       const [name, script, args, code, words, files = []] = c,
         t = Date.now(),
