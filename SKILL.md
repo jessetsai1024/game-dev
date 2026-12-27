@@ -73,7 +73,7 @@ Found the hard way, and hardly any of them shows up in a normal test on your own
 - A gamepad trigger unlocks sound in Chrome only above 0.9 and on a focused page. Call `resume()` on every frame while a button is held, not once.
 - One character that the font does not have stops an iPhone for up to 0.1 s, in the middle of the game. Draw symbols as shapes.
 - Safari compiles GPU programs one after the other unless you ask for all at once: 14 s against 2.6 s on the first visit. The second visit is cached and hides it.
-- A phone can take the graphics card away while the player is in another app. If nobody listens for it, the picture stands still for ever, without an error. In a power-saving mode it draws only 30 frames a second: a game that lowers its resolution when it is slow must notice that this does not help, and put it back.
+- A phone can take the graphics card away while the player is in another app. If nobody listens for it, the picture stands still for ever, without an error; and Safari's engine calls it `destroyed`, the very word that many examples filter out. In a power-saving mode it draws only 30 frames a second: a game that lowers its resolution when it is slow must notice that this does not help, and put it back.
 - Firefox stops for up to half a second when large text with a blurred glow changes its size.
 - After an upload the new page can be there up to two minutes before its files. And whoever has the old page open loses the levels they have not visited yet, unless the old files stay.
 - A page file over 2 MB gets no preview picture on X.
