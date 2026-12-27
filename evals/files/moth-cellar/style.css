@@ -1,0 +1,119 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b0a10;
+  color: #e8dcc0;
+  font:
+    16px/1.5 Georgia,
+    serif;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#goal {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+#toast {
+  position: fixed;
+  z-index: 5;
+  left: 30%;
+  right: 0;
+  bottom: 0;
+  height: 40vh;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  text-shadow: 0 1px 4px #000;
+}
+#toast.on {
+  opacity: 1;
+}
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #0b0a10ee;
+  text-align: center;
+}
+#cover h1 {
+  font-size: 54px;
+  font-weight: 400;
+  margin: 0;
+  color: #ffcf7a;
+}
+#cover p {
+  margin: 0;
+  max-width: 30em;
+}
+#cover button {
+  font: inherit;
+  font-size: 22px;
+  padding: 10px 44px;
+  color: #0b0a10;
+  background: #ffcf7a;
+  border: 0;
+  border-radius: 6px;
+}
+#help {
+  font-size: 14px;
+  opacity: 0.8;
+  border-spacing: 14px 2px;
+  text-align: left;
+}
+#thumb,
+#swing {
+  display: none;
+  position: fixed;
+  z-index: 3;
+}
+.touch #thumb {
+  display: block;
+  left: 34px;
+  bottom: 34px;
+  width: 120px;
+  height: 120px;
+  border: 2px solid #ffcf7a66;
+  border-radius: 50%;
+}
+#thumb i {
+  position: absolute;
+  left: 35px;
+  top: 35px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffcf7a88;
+}
+.touch #swing {
+  display: block;
+  right: 40px;
+  bottom: 44px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #ffcf7a;
+  background: #ffcf7a22;
+  color: #ffcf7a;
+  font: inherit;
+}

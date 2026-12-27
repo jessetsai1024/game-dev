@@ -1,0 +1,28 @@
+# Runs every tool once on a real Windows, Linux and macOS computer. Free for public repositories on GitHub's standard runners.
+name: tools
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selftest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --quiet ffmpeg
+      - run: npm i --no-save puppeteer-core
+      - run: node evals/selftest.mjs

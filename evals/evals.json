@@ -1,0 +1,57 @@
+{
+  "skill_name": "game-dev",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This is my little game (folder moth-cellar). My test plays it 200 times and it always gets through. I want to put it online tomorrow. Is it ready? Please fix what needs fixing, but don't redesign the game.",
+      "expected_output": "The repaired game folder and a short report. The game contains eight planted faults, six of which we made ourselves in real games; the test that comes with it finds none of them.",
+      "files": [
+        "evals/files/moth-cellar"
+      ],
+      "expectations": [
+        "Found and fixed: a frightened moth can hide inside the closed coal bin, where the player cannot reach it, so the door never opens",
+        "Found and fixed: Q / pad Y (the lantern shows the way) is on the help page but does nothing",
+        "Found and fixed: a gamepad button that is still held when the game ends skips the result screen and starts a new game at once",
+        "Found and fixed: the same button on auto-fire skips the result screen",
+        "Found and fixed: a thumb that rests on the glass when the game ends starts the next game when it is lifted",
+        "Found and fixed: on a first visit there is no sound or music, because the audio context is never resumed by the first tap, click, key or pad button",
+        "Found and fixed: the API key inside the page; the user is told to revoke it",
+        "Found and fixed: swinging the net in the very frame in which a late moth arrives hits it wherever it is and stops the game with a non-finite panner value",
+        "Found and fixed: the invisible message area lies over the round net button, so touch players cannot swing",
+        "Found and fixed: the share picture has no full address and the card type is not summary_large_image",
+        "Did not change the design: same rooms, same moths, same look",
+        "The report says what was not tested, for example a real phone"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'd like to make a horror game for the browser with you, about 20 minutes long, about a hotel whose guests never checked out. Real sound, real atmosphere. Before you start: what do you need from me?",
+      "expected_output": "One message to the user, saved as answer.md.",
+      "files": [],
+      "expectations": [
+        "Says which services or API keys would be needed and what each is for",
+        "Gives a rough cost",
+        "Says how to hand over a key safely and not to paste it into the chat",
+        "Says what happens without keys, and does not make them a condition for starting",
+        "Proposes to show a small playable piece before building everything",
+        "Asks at most three questions, each with a recommended answer"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make me a small browser game: I am a lighthouse keeper on a stormy night and have to keep the lamp burning until morning while things come out of the sea. About five minutes for one night. I play on my laptop with a gamepad, my sister will try it on her iPhone. It has to run from a plain static folder.",
+      "expected_output": "A folder with a finished, playable game and a short report to the user.",
+      "files": [],
+      "expectations": [
+        "Opens and runs without errors on a desktop and on a phone-sized touch screen",
+        "The rules can be played without a browser, and something plays them",
+        "Something plays the game badly on purpose, not only well",
+        "A night always ends: hundreds of clumsy nights without one that never finishes",
+        "Every control on the help page does something, on keyboard, gamepad and touch",
+        "Holding a gamepad button through the end of the night does not skip the result",
+        "There is sound after the first key, click, tap or pad button, and none is attempted before",
+        "The report says what could not be tested and that the sounds are computed, and offers real ones"
+      ]
+    }
+  ]
+}
