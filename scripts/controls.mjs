@@ -23,6 +23,8 @@
  * Before a control is called DEAD it is tried again on a freshly loaded page, so that a state left over from the control before
  * (the game is already paused, the menu is still open) does not count. Every control first gets a moment in which nothing is
  * pressed: an effect that happens by itself proves nothing. Touch is only tested on a screen with touch (--screen phone).
+ * The fingers have negative numbers, as after every second start of the browser on an iPhone or iPad (FINGER=plus: small positive ones). A stick
+ * that is DEAD here and works with FINGER=plus takes a negative number for "no finger".
  * At the end it names the actions that have no way at all on this device; whether that is meant so is up to you.
  */
 import { readFile } from 'node:fs/promises';

@@ -178,8 +178,9 @@ A tool that says "all fine" gets less suspicion than one that complains. Before 
 ## 12. When the player reports something
 
 1. **Give them a way out now**, then repair: "go to the menu, Continue, it starts at the door again".
-2. Believe the detail that sounds irrelevant. A game had frozen twice on their laptop. "Both times it was the laser" was right, while more than half an hour went into theories about memory and drivers.
-3. Build the case: a simulated run or a film in which you see exactly what they described. If you cannot reproduce "it sometimes looks odd", write a bot that provokes it and measures every frame.
-4. After the repair, look at the old version once more and see it broken in the same way. Otherwise you have repaired something else.
-5. One report usually stands for a family. "There seem to be quite a few bugs of this kind" is the moment to change the rule, not the case.
-6. Tell them what was wrong in one sentence, that it is online, and how to get the new version (reload, Continue).
+2. Believe the detail that sounds irrelevant. A game had frozen twice on their laptop. "Both times it was the laser" was right, while more than half an hour went into theories about memory and drivers. "I took both hands away and pushed with one finger only" ended a theory about a resting palm in one sentence. And ask which of your other games is fine: what it does differently is a short list of suspects.
+3. **If it worked before your release, put the old version back first**; that takes two minutes. Then look for the cause, and do not take it for proven when the old version works again: the player has also reloaded, or restarted the browser. Our left stick died on the evening of a release, came back with the old version, and the mistake was as old as the game.
+4. Build the case: a simulated run or a film in which you see exactly what they described. If you cannot reproduce "it sometimes looks odd", write a bot that provokes it and measures every frame.
+5. After the repair, look at the old version once more and see it broken in the same way. Otherwise you have repaired something else.
+6. One report usually stands for a family. "There seem to be quite a few bugs of this kind" is the moment to change the rule, not the case.
+7. Tell them what was wrong in one sentence, that it is online, and how to get the new version (reload, Continue).

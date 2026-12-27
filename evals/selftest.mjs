@@ -49,6 +49,22 @@ await json('controls.json', [
   { name: 'show the way', expect: 'guide', key: 'KeyQ', wait: 300 },
   { name: 'pause', expect: 'pause', key: 'KeyP', pad: 9 },
 ]);
+// The same stick twice. The first takes a negative number for "no finger": fine in Chrome, dead after every second start of an iPhone's browser
+const stick = (none, free, held) => `<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0;touch-action:none">
+<div id="thumb" style="position:fixed;left:40px;bottom:60px;width:90px;height:90px;background:#446"></div><script>
+let id = ${none}, x = 0;
+addEventListener('pointerdown', e => { if (${free}) { id = e.pointerId; x = e.clientX; } });
+addEventListener('pointermove', e => { if (${held} && e.pointerId === id && e.clientX - x > 20) globalThis.__did?.push('walk'); });
+addEventListener('pointerup', e => { if (e.pointerId === id) id = ${none}; });
+</script>`;
+for (const [n, ...how] of [
+  ['stick-bad', '-1', 'id < 0', 'id >= 0'],
+  ['stick-good', 'null', 'id === null', 'id !== null'],
+]) {
+  await mkdir(at(n));
+  await writeFile(at(n, 'index.html'), stick(...how));
+}
+await json('stick.json', [{ name: 'walk', expect: 'walk', drag: ['#thumb', 60, 0], hold: 300 }]);
 const cover = "getComputedStyle(document.querySelector('#cover')).display";
 await json('stranger.json', {
   start: '#start',
@@ -111,6 +127,14 @@ const CHECKS = [
     1,
     [/ok +walk +\[drag/, /DEAD swing the net +\[tap.*covered by DIV#toast/, /with a finger there is no way to: .*pause/],
   ],
+  [
+    'controls: a stick that is dead when the finger has a negative number',
+    'controls',
+    [at('stick-bad'), at('stick.json'), '--screen', 'phone'],
+    1,
+    [/DEAD walk +\[drag/],
+  ],
+  ['controls: the same stick, repaired', 'controls', [at('stick-good'), at('stick.json'), '--screen', 'phone'], 0, [/ok +walk +\[drag/]],
   [
     'stranger: silence, and a result that vanishes',
     'stranger',

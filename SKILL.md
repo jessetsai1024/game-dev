@@ -60,7 +60,7 @@ Nearly everything here comes from four games made in three days, a few pieces ma
 8. **Do not close a door while the player stands in its frame**, and rebuild the whole world on restart, counters and navigation included.
 9. **What can be used looks alike, and like nothing else.** And never break a rule that the game has just taught.
 10. **Show the decisive step of every change of scene.** No flash, no cut, no black over the moment that explains it.
-11. **A finger is not a mouse.** `click` never comes for a second finger; thumbs move in arcs and rest; invisible layers swallow taps; buttons need 44 px.
+11. **A finger is not a mouse.** `click` never comes for a second finger; its number can be negative, so `null` means "no finger", never `-1`; thumbs move in arcs and rest; invisible layers swallow taps; buttons need 44 px.
 12. **Pause works in every state**: dead, watching, on autopilot, in a cut-scene. No key on the pause screen throws the game away.
 13. **Never put a key for a paid service into the page**, not even "hidden". Make files beforehand.
 14. **Keep the version the user praised**, and compare every delivery with it: pictures side by side, loudness of every sound.
@@ -72,6 +72,7 @@ Found the hard way, and hardly any of them shows up in a normal test on your own
 - An invisible Chrome on macOS **moves the user's real mouse pointer** when a page locks it, **reads their real gamepad**, and leaves a copy of itself in the temporary folder every time it is closed from outside: 7,161 copies, almost ten million files, after a week. The scripts here prevent all three.
 - A gamepad trigger unlocks sound in Chrome only above 0.9 and on a focused page. Call `resume()` on every frame while a button is held, not once.
 - One character that the font does not have stops an iPhone for up to 0.1 s, in the middle of the game. Draw symbols as shapes.
+- On iPhones and iPads the fingers are numbered from a random start each time the browser is opened, and in half of the cases the numbers are negative. A stick that asks `id < 0` or `id >= 0` is then dead until the browser is closed. No computer shows this; the scripts here do.
 - Safari compiles GPU programs one after the other unless you ask for all at once: 14 s against 2.6 s on the first visit. The second visit is cached and hides it.
 - A phone can take the graphics card away while the player is in another app. If nobody listens for it, the picture stands still for ever, without an error; and Safari's engine calls it `destroyed`, the very word that many examples filter out. In a power-saving mode it draws only 30 frames a second: a game that lowers its resolution when it is slow must notice that this does not help, and put it back.
 - Firefox stops for up to half a second when large text with a blurred glow changes its size.

@@ -134,6 +134,8 @@ export async function open({ screen = 'desktop', width, height } = {}) {
  * - pointer lock is faked. On macOS even an invisible Chrome really moves the user's mouse pointer when a page locks it.
  * - real gamepads are hidden. Otherwise the buttons somebody presses in the game they are playing end up in your test.
  *   window.__pad(axes, buttons) plugs in a fake one: __pad([0, 0, 0, 0], { 0: 1 }) holds button 0, __pad(null) unplugs it.
+ * - fingers get large negative numbers (pointerId, touch.identifier), as after every second start of the browser on an iPhone or iPad. Chrome
+ *   itself always begins with small positive ones and hides this kind of mistake. FINGER=plus in the environment brings those back.
  * And two ways in, which exist only on a test page:
  *   window.__did   a list; the game writes a word into it next to each effect:   globalThis.__did?.push('jump')
  *   window.__test  an empty object; the game may put handles there:             if (globalThis.__test) __test.finish = () => game.win()
@@ -187,7 +189,32 @@ export async function tame(page) {
       }
     };
   });
+  if (process.env.FINGER !== 'plus') await page.evaluateOnNewDocument(negativeFingers);
   return page;
+}
+
+// Runs in the page, before the game
+function negativeFingers() {
+  const far = 1463423654,
+    shift = (proto, key, wanted) => {
+      const own = Object.getOwnPropertyDescriptor(proto, key).get;
+      Object.defineProperty(proto, key, {
+        configurable: true,
+        enumerable: true,
+        get() {
+          const n = own.call(this);
+          return wanted(this, n) ? n - far : n;
+        },
+      });
+    };
+  shift(PointerEvent.prototype, 'pointerId', (e, n) => e.pointerType === 'touch' && n > 0);
+  if (globalThis.Touch) shift(Touch.prototype, 'identifier', () => true);
+  for (const k of ['setPointerCapture', 'releasePointerCapture', 'hasPointerCapture']) {
+    const own = Element.prototype[k];
+    Element.prototype[k] = function (n) {
+      return own.call(this, n < 0 ? n + far : n);
+    };
+  }
 }
 
 /**
