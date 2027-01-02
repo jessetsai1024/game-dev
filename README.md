@@ -24,7 +24,7 @@ Everything in this skill was learned that way: something looked finished, a pers
 
 - **An order of work** that shows you something playable early and builds the riskiest part first.
 - **Fourteen rules**, nearly all of them paid for with a real bug.
-- **Nine chapters** that it opens only when it needs them: design and levels, feel (with numbers for four kinds of games), looks, sound for somebody who cannot hear, services and API keys, testing, browsers and phones, release, working with you and with helpers.
+- **Ten chapters** that it opens only when it needs them: design and levels, feel (with numbers for four kinds of games), looks, sound for somebody who cannot hear, services and API keys, testing, browsers and phones, release, working with you and with helpers.
 - **Thirteen small tools** for what an AI cannot see, hear or hold:
 
 | tool | what it answers |
@@ -70,6 +70,7 @@ Read that with care:
 
 - A strong model does most of this without help. What the skill adds is what nobody thinks of: buttons that are still held or on auto-fire, a thumb that rests on the glass, a key that leads nowhere, a title that is cut off on a small phone, asking for what is missing.
 - It is not a fair exam. The skill was written from the faults of that very horror game, and two of the ten faults in the little one were added to the list after we had seen the agents without the skill miss them.
+- It was the version of 27 December 2026 that took this exam. Since then the main file has become a quarter shorter and several lessons were added; the exam was not repeated.
 - One to four runs each, and one model. The small job cost about a third more time and tokens with the skill, the big one about the same.
 - Whether a game is *fun* is not in this table. Nobody has played the lighthouse games yet.
 

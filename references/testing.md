@@ -124,6 +124,10 @@ node scripts/look.mjs walk.mp4                          # overview + suspicious 
 node scripts/look.mjs walk.mp4 --from 6.1 --to 6.9      # every frame of one of them
 ```
 
+**A large world: stand on every square.** Eight helpers, hundreds of random rides and the whole gate were green, and then somebody let go of the controls for seven minutes: the horse walked on the spot against a stone for minutes, the edge of the world was a flat grey wall, and a fifth of the map was grey and empty. Testers always hold a button and always start at the beautiful places. So, as soon as the rough shape of the world is there: cut the map into squares, take one picture from each (143 pictures, two minutes), lay them on one sheet and repair the largest weak part first. Then from every start: push once, let go, seven minutes, a picture every half minute. And push in one direction until the world ends.
+
+**The best moment: from the first second to the last, from many places.** Ours had been checked many times, always from the place where it was built and at the same three moments. Thirty random places, played through on three screens without drawing anything, showed that on average the hero was out of the picture for 39 seconds, and that from one place grass had covered everything for the last 19 hours. Ask in every frame: is the hero in the picture, is the face complete, does anything pass through somebody? Take new random places each time. Run it again after every change to ground, plants, camera or speed, and compare the *whole* scene with the old version, not only the second that you repaired.
+
 Numbers find what eyes miss even in slow motion; play a seeded run without a screen and print the worst values:
 
 - **Camera**: position relative to the hero, change per frame, minus what turning explains. More than 35 cm in one frame is a snap. We had 7 to 23 per chapter, one at nearly every door.

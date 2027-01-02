@@ -15,38 +15,30 @@ compatibility: Needs Node 20+. Browser scripts need Chrome, Chromium or Edge and
 
 # game-dev: browser games that a person can finish
 
-An auto-player finished our horror game twenty times, on three difficulties, without a single stop. Then a person played it and was stuck twice within half an hour. The second time it was a door that opens when everything in the room is dead, and one small creature had crept under a bed. The auto-player never misses, so nothing had ever lived long enough to hide. We gave the same auto-player clumsy hands, and by the evening there was a list of eight different ways to be stuck for ever. The person had met two of them.
+An auto-player finished our horror game twenty times without a stop. Then a person played it and was stuck twice within half an hour; the second time at a door that opens when everything in the room is dead, while one small creature sat under a bed. The auto-player never misses, so nothing had ever lived long enough to hide. We gave it clumsy hands, and by the evening we knew eight ways to be stuck for ever.
 
-That is the pattern behind most of this skill. **You test what you meant. People do everything else.** And you have three handicaps they do not have: you cannot see movement, cannot hear, and cannot hold a phone. For each of them there is something that replaces the missing sense, and there is the person you work for. Use both, and say openly what you could not check.
+**You test what you meant. People do everything else.** And you cannot see movement, cannot hear, and cannot hold a phone. For each of these there is a tool here, and there is the person you work for. Use both, and say openly what you could not check.
 
-Nearly everything here comes from four games made in three days, a few pieces made just before them, and one player. Where something was measured, the number is given; the rest is what we believe after these games. The feel numbers are starting points. The *look* of those games is not in here on purpose: borrow the method, not the style.
+Where something was measured, the number is given; the rest is what we believe after a handful of games and one player. Borrow the method, not the style.
 
 ## How much of this to use
 
-- **A toy or a small game (an hour or less, under about 1,000 lines):** the order below still holds, in small. Read the *fourteen rules* and the *facts you cannot guess*, and run `clumsy`, `controls`, `stranger`, `shots` and `preflight`. Film, loudness and frame times only when you have a reason. Skip concept pictures, helpers and paid sound, but say so in one sentence at the beginning.
-- **A real game (levels, sound, publishing):** all of it. Read each reference when you get to that step, not all at once.
-- **An existing game to check or repair:** go straight to [Checking a game that already exists](#checking-a-game-that-already-exists).
-- **Only a question** ("what do you need from me?", "how much would it cost?"): [assets-and-keys.md](references/assets-and-keys.md), section 2. Start your answer with the game, not with the bill.
+- **A toy or a small game** (under about 1,000 lines): the same order, in small. Read the *fourteen rules* and the *surprises*, run `clumsy`, `controls`, `stranger`, `shots` and `preflight`. Skip concept pictures, helpers and paid sound, but say so at the beginning.
+- **A real game**: all of it, each chapter when you get to that step.
+- **An existing game**: [Checking a game that already exists](#checking-a-game-that-already-exists).
+- **Only a question** ("what do you need from me?", "what would it cost?"): [assets-and-keys.md](references/assets-and-keys.md), section 2. Start your answer with the game, not with the bill.
 
 ## Order of work
 
-**1. Ask little, take stock.** On which devices, with which controls, and who will play it? What must not happen? Then `node scripts/keys.mjs`: which services for sound, music and pictures are available here? If some are missing and the game needs them, **ask the user for them now**, once, with purpose, price, a safe way to hand over the key, and what happens without it. Do not settle silently for beeps and grey boxes; do not make it a condition for starting either. → [assets-and-keys.md](references/assets-and-keys.md)
-
-**2. Find the one rule that is the story.** Research the game they admire (rhythm and rules, measured in frames; never its name, art or music). Write the game as a list of steps with the new question each step raises. → [design.md](references/design.md)
-
-**3. Build the riskiest part first, small and finished.** Is it the hero's look, the feel of one hit, or whether the idea stays interesting? Put that into the user's hands within the first hour or two, online if you can.
-
-**4. Keep the rules free of the screen.** `game.step(input, dt)` moves everything and knows nothing about canvas, sound or page; those listen to events. People, auto-player and tests fill the same input struct. This one decision makes everything in the gate possible, and repairs a player's bug report in minutes. It is very hard to add later.
-
-**5. One complete level**, with sound, pause, all promised controls, and a way to fail and to win. → [feel.md](references/feel.md), [looks.md](references/looks.md), [sound.md](references/sound.md)
-
-**6. The other levels: rough, approved, beautiful.** One after the other, or all at once if helpers build them. Freeze what the user has approved before you make it pretty. With helpers: the whole game runs on placeholders first, then parts are replaced. → [working-together.md](references/working-together.md)
-
-**7. The gate** (below), after every change to levels, enemies, doors or scripts, and before every hand-over.
-
-**8. Hand over**: a link that opens on any device, what is new, what is unfinished or borrowed, what you could not test, the quickest way to look at it.
-
-**9. Publish** when the user says so. → [release.md](references/release.md)
+1. **Ask little, take stock.** Which devices, which controls, who will play it, what must not happen? Then `node scripts/keys.mjs`: which services for sound, music and pictures are available? If the game needs one that is missing, **ask the user for it now**, once, with purpose, price, a safe way to hand over the key, and what happens without it. Neither settle silently for beeps and grey boxes nor make it a condition. → [assets-and-keys.md](references/assets-and-keys.md)
+2. **Find the one rule that is the story.** Research the game they admire (rhythm and rules; never its name, art or music). Write the game as steps, with the new question each step raises. → [design.md](references/design.md)
+3. **Build the riskiest part first, small and finished**, and put it into the user's hands within an hour or two, online if you can.
+4. **Keep the rules free of the screen.** `game.step(input, dt)` moves everything and knows nothing about canvas, sound or page; those listen to events. People, auto-player and tests fill the same input struct. The whole gate depends on this, and it is very hard to add later.
+5. **One complete level**, with sound, pause, all promised controls, and a way to fail and to win. → [feel.md](references/feel.md), [looks.md](references/looks.md), [sound.md](references/sound.md)
+6. **The other levels: rough, approved, beautiful.** With helpers, the whole game runs on placeholders first. → [working-together.md](references/working-together.md)
+7. **The gate** (below), after every change to levels, enemies, doors or scripts, and before every hand-over. → [testing.md](references/testing.md)
+8. **Hand over**: a link that opens on any device, what is new, what is unfinished or borrowed, what you could not test.
+9. **Publish** when the user says so. → [release.md](references/release.md)
 
 ## Fourteen rules, nearly all of them paid for
 
@@ -65,28 +57,20 @@ Nearly everything here comes from four games made in three days, a few pieces ma
 13. **Never put a key for a paid service into the page**, not even "hidden". Make files beforehand.
 14. **Keep the version the user praised**, and compare every delivery with it: pictures side by side, loudness of every sound.
 
-## Facts you cannot guess from reading code
+## Surprises that no test on your own machine shows
 
-Found the hard way, and hardly any of them shows up in a normal test on your own machine.
-
-- An invisible Chrome on macOS **moves the user's real mouse pointer** when a page locks it, **reads their real gamepad**, and leaves a copy of itself in the temporary folder every time it is closed from outside: 7,161 copies, almost ten million files, after a week. The scripts here prevent all three.
-- A gamepad trigger unlocks sound in Chrome only above 0.9 and on a focused page. Call `resume()` on every frame while a button is held, not once.
-- One character that the font does not have stops an iPhone for up to 0.1 s, in the middle of the game. Draw symbols as shapes.
-- On iPhones and iPads the fingers are numbered from a random start each time the browser is opened, and in half of the cases the numbers are negative. A stick that asks `id < 0` or `id >= 0` is then dead until the browser is closed. No computer shows this; the scripts here do.
-- Safari compiles GPU programs one after the other unless you ask for all at once: 14 s against 2.6 s on the first visit. The second visit is cached and hides it.
-- A phone can take the graphics card away while the player is in another app. If nobody listens for it, the picture stands still for ever, without an error; and Safari's engine calls it `destroyed`, the very word that many examples filter out. In a power-saving mode it draws only 30 frames a second: a game that lowers its resolution when it is slow must notice that this does not help, and put it back.
-- Firefox stops for up to half a second when large text with a blurred glow changes its size.
-- After an upload the new page can be there up to two minutes before its files. And whoever has the old page open loses the levels they have not visited yet, unless the old files stay.
-- A page file over 2 MB gets no preview picture on X.
-- The button that was clicked keeps the keyboard focus. If the menu is hidden with `opacity` or moved out of sight, the next Space or Enter presses "Start" again in the middle of the game. `display: none` or `visibility: hidden` prevents it.
-- Opened with a double click (`file://`), a page can load neither ES modules nor files with `fetch`. If it has to open like that, bundle everything into plain scripts.
-- Phone speakers play almost nothing below 280 Hz: a kill that was among the loudest sounds of a game came 139th of 222.
-- Sound generators hide frogs, cats and voices in noise. Let a classifier listen to every take.
-- A spoken number is heard at its stressed syllable. Start it early, or the countdown "is slow".
+- The button that was clicked keeps the keyboard focus. Hide the menu with `display: none`, or the next Space presses "Start" again in the middle of the game.
+- Opened with a double click (`file://`), a page loads neither ES modules nor files with `fetch`. If it has to open like that, bundle everything into plain scripts.
+- One character that the font lacks stops an iPhone for 0.1 s. Draw symbols as shapes.
+- In low power mode an iPhone draws 30 frames a second, however little you draw. → [browser-and-devices.md](references/browser-and-devices.md)
+- With WebGL or WebGPU: Safari stands still for seconds on the *first* visit, a phone can take the graphics card away, memory can creep up. → [gpu.md](references/gpu.md)
+- A host can unpack your files before your game does, which then waits for ever; a bundler can change what the code means without a word. → [release.md](references/release.md)
+- Phone speakers play almost nothing below 280 Hz, and a loop can have a hole where it starts again. → [sound.md](references/sound.md)
+- An invisible Chrome moves the user's real mouse pointer, reads their real gamepad, and on macOS leaves a copy of itself behind each time. The scripts here prevent all three; for your own, use `scripts/lib/page.mjs`.
 
 ## The gate
 
-Replace `$S` with this skill's `scripts` folder. `dist` is the folder that gets published; tests, tools and `node_modules` live beside it, never inside. The scripts need two small openings in the game, `globalThis.__did?.push('jump')` next to each effect and `if (globalThis.__test) __test.finish = ...`. They do nothing for real visitors and may stay.
+`$S` is this skill's `scripts` folder. `dist` is the folder that gets published; tests and tools live beside it, never inside. The scripts need two small openings in the game, `globalThis.__did?.push('jump')` next to each effect and `if (globalThis.__test) __test.finish = ...`. They do nothing for real visitors and may stay.
 
 ```bash
 node $S/clumsy.mjs test/adapter.mjs                      # dead ends. Write the adapter once: examples/bug-under-the-bed.mjs shows one
@@ -106,52 +90,29 @@ And by hand, because no script knows what you meant:
 
 - [ ] Zero dead ends with the clumsy player on every level and difficulty, started one section *before* the place you repaired.
 - [ ] Hold right, hold left, attack without pause, do nothing: from every checkpoint, 20 seconds each.
-- [ ] Every kind of text, sound and loop appeared at least once in a run. "The auto-player won" does not tell you that the screen was readable.
-- [ ] The pictures in full size, above all the busiest and the brightest moment: can you find the hero, the bullets, the goal?
+- [ ] Every kind of text, sound and loop appeared at least once in a run.
+- [ ] The busiest and the brightest moment in full size: can you find the hero, the bullets, the goal?
+- [ ] A large world: a picture from every square of the map. The finale: from its first second to its last, from many places.
 - [ ] Somebody who does not know the game (a fresh helper will do) says what they see in three stills.
 
-→ [testing.md](references/testing.md) for the reasons, the numbers and what each check is blind to.
+→ [testing.md](references/testing.md): reasons, numbers, and what each check is blind to.
 
 ## Checking a game that already exists
 
-1. **Under about 1,000 ordinary lines (50 KB), read everything. Above that, let the game tell you where to read**: get it running without a screen, send the clumsy player through every level, press every promised control, and read the code around each place that stops. In 14,000 lines our dead ends were invisible to the one who had written them.
-2. Do not trust the tests that come with it. Look at *how* they play: usually perfectly, without sound, without a screen, always from the start. Then play it as a stranger: first visit, on a phone-sized screen, with a gamepad.
-3. Write the help page down as `controls.json` and press everything. Write an adapter for the clumsy player; if the rules cannot run without a page, run them in the page.
-4. Go through the fourteen rules with the code open: for each one, find the line that keeps it or breaks it. Many of them never show up in a test that plays well.
-5. Prove each fault before you repair it (a seed, a film, a failing check), and prove afterwards that the old version still fails the same check (put the two test openings into a copy of it). Otherwise you have repaired something else.
+1. **Under about 1,000 ordinary lines (50 KB), read everything. Above that, let the game tell you where to read**: run it without a screen (or, if the rules need a page, in the page), send the clumsy player through every level, and read the code around each place that stops.
+2. Do not trust the tests that come with it; they usually play perfectly, without sound, always from the start. Play it as a stranger: first visit, phone-sized screen, gamepad.
+3. Write the help page down as `controls.json` and press everything.
+4. Go through the fourteen rules with the code open: for each one, find the line that keeps it or breaks it. Many never show up in a test that plays well.
+5. Prove each fault before you repair it (a seed, a film, a failing check), and prove afterwards that the old version still fails the same check. Otherwise you have repaired something else.
 6. Repair what is broken, leave the design alone, and mention in one line each what you would change but did not.
 7. A key that was in the page is burnt: tell the user to revoke it, not only that you removed it.
 
 ## When the user reports something
 
-Give them a way out first ("menu, Continue"), then repair. Treat questions as bug reports, believe the detail that sounds irrelevant, and do not explain a stuck player away as "only the bot". One report usually stands for a family: repair the rule, not the case. Repair at once what is broken; if the answer would be a change of the design, propose it and wait for their yes.
+Give them a way out first ("menu, Continue"), then repair. Treat questions as bug reports, believe the detail that sounds irrelevant, and do not explain a stuck player away as "only the bot". One report usually stands for a family: repair the rule, not the case. If the answer would be a change of the design, propose it and wait for their yes.
 
-## What is in here
+## The chapters
 
-| read this | when |
-|---|---|
-| [design.md](references/design.md) | choosing the idea, levels, bosses, story, fear, computer opponents; what belongs into the first version |
-| [feel.md](references/feel.md) | movement, hits, camera, warnings, aim help, difficulty: numbers for four kinds of games |
-| [looks.md](references/looks.md) | models by code, light, colour, animation, versions for phones, text on the screen |
-| [sound.md](references/sound.md) | effects, music and voices without ears; loudness table; timing |
-| [assets-and-keys.md](references/assets-and-keys.md) | services, prices, how to ask for a key, how to keep it safe, what works without one, licences |
-| [testing.md](references/testing.md) | before the first hand-over, and whenever somebody is stuck |
-| [browser-and-devices.md](references/browser-and-devices.md) | gamepad, touch, sound unlocking, Safari, Firefox, speed, loading |
-| [release.md](references/release.md) | before anything goes online, share pictures, two-step upload |
-| [working-together.md](references/working-together.md) | how to ask and report; how to split the work between helpers |
+Besides those named above: [browser-and-devices.md](references/browser-and-devices.md) for every game (gamepad, touch, unlocking sound, phones, loading), and [gpu.md](references/gpu.md) only with WebGL, WebGPU or a library that uses them, such as three.js.
 
-| script | does |
-|---|---|
-| `clumsy.mjs` | plays hundreds of rounds badly, without a screen, and prints where they get stuck; with `--balance`, how often a good, an average, a slow and a lazy player win |
-| `controls.mjs` | presses every promised key, pad button, stick and touch button, with one finger and with two, and waits for the effect |
-| `stranger.mjs` | first visit, first sound, a button still held when the game ends, a second and third game |
-| `shots.mjs` | pictures of every moment on desktop, phone, upright and small screens; finds what is cut off, too small or overlapping |
-| `film.mjs`, `look.mjs` | film a page frame by frame; contact sheets with jumps, freezes and flashes marked |
-| `loudness.mjs` | how loud each sound really is in the page, and what is left of it on a phone speaker |
-| `pace.mjs` | frame times on the real page |
-| `preflight.mjs` | checks a finished build before it is published |
-| `two_step_deploy.mjs` | uploads without a moment in which visitors get half a game |
-| `keys.mjs` | which services are available, and the text to ask for the missing ones |
-| `sound.mjs`, `image.mjs` | sound effects, music, voices, pictures, textures; with prices before and checks after |
-
-Every script except `keys.mjs` prints its full usage when it is started without arguments. Those that open a browser keep it away from the user's mouse pointer and gamepad; if you write your own, use `scripts/lib/page.mjs`.
+Besides the scripts of the gate: `keys.mjs` (services, and the text that asks for missing ones), `sound.mjs` and `image.mjs` (effects, music, voices, pictures, textures; prices before, checks after), `two_step_deploy.mjs` (upload without a moment in which visitors get half a game). Every script except `keys.mjs` prints its usage when started without arguments.
